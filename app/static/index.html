@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Vachana – speech to text for Kannada, Hindi and English</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23121a3a'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' fill='%23b8c0ff' font-family='Noto Sans Kannada,sans-serif' font-weight='700'%3E%E0%B2%B5%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&family=Noto+Sans+Kannada:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">ವ</span>
+      <div>
+        <h1>Vachana</h1>
+        <p>Speech to text for Kannada, Hindi and English</p>
+      </div>
+    </div>
+    <dl class="stats" id="stats" aria-label="Usage summary">
+      <div><dt>Transcripts</dt><dd id="statTotal">0</dd></div>
+      <div><dt>Recorded</dt><dd id="statMinutes">0 min</dd></div>
+      <div><dt>Languages</dt><dd id="statLangs" class="glyphs">–</dd></div>
+    </dl>
+  </header>
+
+  <main class="layout">
+    <!-- Recorder ---------------------------------------------------------->
+    <section class="stage" id="stage" data-state="idle" aria-label="Recorder">
+      <fieldset class="langs" id="langs">
+        <legend class="sr-only">Spoken language</legend>
+        <label class="lang"><input type="radio" name="lang" value="kn"><span class="tile"><span class="glyph" aria-hidden="true">ಕ</span><span class="lname">Kannada</span></span></label>
+        <label class="lang"><input type="radio" name="lang" value="hi"><span class="tile"><span class="glyph" aria-hidden="true">अ</span><span class="lname">Hindi</span></span></label>
+        <label class="lang"><input type="radio" name="lang" value="en"><span class="tile"><span class="glyph" aria-hidden="true">A</span><span class="lname">English</span></span></label>
+        <label class="lang"><input type="radio" name="lang" value="auto" checked><span class="tile"><span class="glyph small" aria-hidden="true">ಕअA</span><span class="lname">Auto-detect</span></span></label>
+      </fieldset>
+
+      <div class="wave-row">
+        <canvas id="wave" class="wave" aria-hidden="true"></canvas>
+        <span id="timer" class="timer">0:00</span>
+      </div>
+
+      <div id="live" class="transcript empty" role="log" aria-live="polite">Start speaking in any language…</div>
+
+      <div class="controls">
+        <input id="title" class="field-dark" type="text" maxlength="200" placeholder="Title (optional)" aria-label="Title">
+        <button id="recBtn" class="rec" type="button"><span class="dot" aria-hidden="true"></span><span id="recLabel">Start recording</span></button>
+      </div>
+      <p id="status" class="status" role="status">Ready</p>
+    </section>
+
+    <!-- History ----------------------------------------------------------->
+    <section class="history" aria-labelledby="hist-h">
+      <div class="hist-head">
+        <h2 id="hist-h">History</h2>
+        <button id="newBtn" class="ghost" type="button">New entry</button>
+      </div>
+      <input id="search" class="field" type="search" placeholder="Search by title or text" aria-label="Search transcripts">
+      <ul id="list" class="list"></ul>
+      <p id="empty" class="empty-note" hidden></p>
+      <div class="pager">
+        <span id="pageInfo"></span>
+        <span>
+          <button id="prev" class="ghost" type="button">Previous</button>
+          <button id="next" class="ghost" type="button">Next</button>
+        </span>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="editDialog">
+    <form id="editForm" method="dialog">
+      <h3 id="editHeading">Edit transcript</h3>
+      <label>Title <input id="editTitle" class="field" type="text" maxlength="200"></label>
+      <label>Language
+        <select id="editLang" class="field">
+          <option value="kn">Kannada</option>
+          <option value="hi">Hindi</option>
+          <option value="en">English</option>
+          <option value="unknown">Other</option>
+        </select>
+      </label>
+      <label>Transcript <textarea id="editText" class="field" rows="9" required></textarea></label>
+      <p id="editError" class="error" hidden></p>
+      <div class="dialog-actions">
+        <button id="editCancel" class="ghost" type="button">Cancel</button>
+        <button class="solid" type="submit">Save changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

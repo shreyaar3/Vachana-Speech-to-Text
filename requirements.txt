@@ -1,0 +1,5 @@
+starlette>=0.40
+uvicorn[standard]>=0.30      # [standard] brings the `websockets` package needed for /ws/transcribe
+numpy>=1.26
+faster-whisper>=1.0          # open-source Whisper (CTranslate2) - multilingual, CPU friendly
+psycopg[binary]>=3.1         # only used when DATABASE_URL is a PostgreSQL URL
