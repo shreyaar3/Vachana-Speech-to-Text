@@ -8,7 +8,7 @@ RUN pip install -r requirements.txt
 
 # Bake the Whisper model into the image so the first request is fast and the
 # container does not need to download anything at runtime.
-ARG WHISPER_MODEL=small
+ARG WHISPER_MODEL=tiny
 ENV WHISPER_MODEL=${WHISPER_MODEL}
 RUN python -c "from faster_whisper import WhisperModel; WhisperModel('${WHISPER_MODEL}', device='cpu', compute_type='int8')"
 
